@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختبار الأمن السيبراني</title>
+  <style>
+
+
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .option {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #e9f7ef;
+      border-left: 5px solid #28a745;
+      display: none;
+    }
+    .score-bar {
+      height: 20px;
+      margin: 5px 0;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      text-align: center;
+      line-height: 20px;
+      color: white;
+    }
+    .score-fill {
+  transition: width 0.5s ease-out;
+
+  @media only screen and (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  button {
+    padding: 12px 25px;
+  }
+}
+
+}
+
+.score-fill {
+  transition: width 0.5s ease-out;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>اختبر ميولك: ماهو دورك في معركة الأمن السيبراني</h1>
+    <form id="quizForm"></form>
+    <button onclick="submitQuiz()">إرسال</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "لما  تفكّر في الأمن السيبراني، ايش أكثر شي يثير اهتمامك؟",
+        options: [
+          { text: "البحث عن الثغرات واستغلالها للمساعدة في إصلاحها", domain: "OF", weight: 2 },
+          { text: "حماية الأنظمة من الهجمات المحتملة", domain: "DF", weight: 2 },
+          { text: "الاستجابة للحوادث الأمنية والتحقيق فيها", domain: "IR", weight: 2 },
+          { text: "إنشاء وإدارة السياسات الأمنية", domain: "GC", weight: 2 }
+        ]
+      },
+      {
+        q: "أي نشاط يجذبك أكثر؟",
+        options: [
+          { text: "اختبار الأنظمة لاكتشاف الثغرات", domain: "OF", weight: 1.5 },
+          { text: "بناء أنظمة دفاعية قوية", domain: "DF", weight: 1.5 },
+          { text: "تحليل اختراقات الأمن", domain: "IR", weight: 1.5 },
+          { text: "تطوير استراتيجيات الأمان", domain: "GC", weight: 1.5 }
+        ]
+      },
+      {
+        q: "لو صادفت موقف أمني, وش تفضّل تكون؟",
+        options: [
+          { text: "تفكر كمهاجم لمنع الهجمات", domain: "OF", weight: 1 },
+          { text: "تراقب وتحافظ على الأنظمة الأمنية", domain: "DF", weight: 1 },
+          { text: "تقود الاستجابة للحوادث الأمنية", domain: "IR", weight: 1 },
+          { text: "تضمن الامتثال للمعايير الأمنية", domain: "GC", weight: 1 }
+        ]
+      },
+      {
+        q: "أي عبارة تمثّلك بشكل أفضل؟",
+        options: [
+          { text: "أستمتع بحل الألغاز المعقدة واكتشاف المشاكل الخفية", domain: "OF", weight: 1 },
+          { text: "أنا دقيق وأركز على الوقاية", domain: "DF", weight: 1 },
+          { text: "أعمل بشكل جيد تحت الضغط وأتمتع بمهارات التحقيق", domain: "IR", weight: 1 },
+          { text: "أبرع في تنظيم وتنفيذ العمليات", domain: "GC", weight: 1 }
+        ]
+      },
+      {
+        q: "كيف تحب تكون بيئة عملك؟",
+        options: [
+          { text: "دائمًا مليئة بالتحديات والابتكار", domain: "OF", weight: 0.5 },
+          { text: "منظمة ودقيقة", domain: "DF", weight: 0.5 },
+          { text: "سريعة وقائمة على التحقيقات", domain: "IR", weight: 0.5 },
+          { text: "استراتيجية وتعاونية", domain: "GC", weight: 0.5 }
+        ]
+      },
+      {
+        q: "ايش أكثر مهارة ودك تطورها في الأمن السيبراني؟",
+        options: [
+          { text: "الاختراق الأخلاقي واختبار الاختراق", domain: "OF", weight: 2 },
+          { text: "أمن الشبكات وتقوية الأنظمة", domain: "DF", weight: 2 },
+          { text: "التحقيق في الأدلة الجنائية الرقمية وتحليل البرمجيات الخبيثة", domain: "IR", weight: 2 },
+          { text: "تقييم المخاطر والامتثال", domain: "GC", weight: 2 }
+        ]
+      },
+      {
+        q: "في مشروع جماعي، تميل بشكل طبيعي إلى:",
+        options: [
+          { text: "البحث عن المشاكل والثغرات المحتملة", domain: "OF", weight: 1 },
+          { text: "تنفيذ التدابير الوقائية والضمانات", domain: "DF", weight: 1 },
+          { text: "التعامل مع الطوارئ والمشاكل غير المتوقعة", domain: "IR", weight: 1 },
+          { text: "وضع الإرشادات وأفضل الممارسات", domain: "GC", weight: 1 }
+        ]
+      },
+      {
+        q: "ايش أكثر شي يثير اهتمامك بذي التكنولوجيا؟",
+        options: [
+          { text: "فهم كيفية تعرض الأنظمة للاختراق", domain: "OF", weight: 1 },
+          { text: "تعلم تقنيات الأمان الجديدة", domain: "DF", weight: 1 },
+          { text: "التحقيق وتحليل الحوادث الأمنية", domain: "IR", weight: 1 },
+          { text: "إدارة وتحسين العمليات الأمنية", domain: "GC", weight: 1 }
+        ]
+      },
+      {
+        q: "أيش الإنجاز اللي بيخليك فخور بنفسك؟",
+        options: [
+          { text: "اكتشاف ثغرة أمنية خطيرة قبل استغلالها", domain: "OF", weight: 2 },
+          { text: "النجاح في منع خرق أمني كبير", domain: "DF", weight: 2 },
+          { text: "حل حادث أمني معقد", domain: "IR", weight: 2 },
+          { text: "تنفيذ برنامج أمني شامل", domain: "GC", weight: 2 }
+        ]
+      },
+      {
+        q: "كيف تفضل تتعلم الأشياء الجديدة؟",
+        options: [
+          { text: "من خلال التجربة العملية", domain: "OF", weight: 1 },
+          { text: "بدراسة أفضل الممارسات المعتمدة", domain: "DF", weight: 1 },
+          { text: "من خلال دراسات حالة واقعية", domain: "IR", weight: 1 },
+          { text: "من خلال فهم الأطر والمنهجيات", domain: "GC", weight: 1 }
+        ]
+      }
+    ];
+
+    const domainScores = { OF: 0, DF: 0, IR: 0, GC: 0 };
+    let totalWeight = 0;
+
+    const form = document.getElementById('quizForm');
+
+    // Build form dynamically in Arabic
+    questions.forEach((q, index) => {
+      const div = document.createElement('div');
+      div.classList.add('question');
+      div.innerHTML = `<h3>سؤال ${index + 1}: ${q.q}</h3>`;
+      q.options.forEach((opt, optIndex) => {
+        const inputId = `q${index}_opt${optIndex}`;
+        div.innerHTML += `
+          <label class="option">
+            <input type="radio" name="q${index}" id="${inputId}" value="${opt.domain}-${opt.weight}">
+                        ${opt.text}
+          </label>
+        `;
+      });
+      form.appendChild(div);
+    });
+
+    function submitQuiz() {
+      // Reset scores
+      domainScores.OF = 0;
+      domainScores.DF = 0;
+      domainScores.IR = 0;
+      domainScores.GC = 0;
+      totalWeight = 0;
+
+      // Check each question and accumulate scores
+      for (let i = 0; i < questions.length; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          alert(`يرجى الإجابة على السؤال ${i + 1}`);
+          return;
+        }
+
+        const [domain, weightStr] = selected.value.split('-');
+        const weight = parseFloat(weightStr);
+        domainScores[domain] += weight;
+        totalWeight += weight;
+      }
+
+      // Calculate percentages
+      const results = {};
+      for (const domain in domainScores) {
+        results[domain] = ((domainScores[domain] / totalWeight) * 100).toFixed(1);
+      }
+
+      // Find top domain
+      const topDomain = Object.keys(results).reduce((a, b) =>
+        parseFloat(results[a]) > parseFloat(results[b]) ? a : b
+      );
+
+      // Domain names and descriptions in Arabic
+      const domainNames = {
+        OF: "الأمن الهجومي 🛠️",
+        DF: "الأمن الدفاعي 🛡️",
+        IR: "الاستجابة للحوادث 📚",
+        GC: "حوكمة الأمن والامتثال 📋"
+      };
+
+      const domainDescriptions = {
+        OF: "اكتشاف الثغرات واستغلالها لتحسين الأمان.",
+        DF: "تصميم وتنفيذ دفاعات قوية ضد التهديدات.",
+        IR: "التحقيق في الحوادث الأمنية والاستجابة لها.",
+        GC: "إدارة السياسات، الامتثال، وحوكمة الأمن."
+      };
+
+      const domainRoles = {
+        OF: "مخترق أخلاقي، مختبر اختراق، محلل فريق أحمر",
+        DF: "مهندس أمان، محلل فريق أزرق، مدافع شبكة",
+        IR: "مستجيب للحوادث، محلل الأدلة الجنائية الرقمية، صياد التهديدات",
+        GC: "محلل أمان، مدير امتثال، مقيّم المخاطر"
+      };
+
+      // Display the result
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <h2>نتائج اختبارك في مجال الأمن السيبراني</h2>
+        ${Object.entries(results)
+          .map(([domain, percent]) => `
+            <div><strong>${domainNames[domain]}</strong>: ${percent}%</div>
+            <div class="score-bar">
+              <div class="score-fill" style="width: ${percent}%; background-color: ${
+            domain === topDomain ? '#28a745' : '#007BFF'
+          }">${percent}%</div>
+            </div>
+          `).join('')}
+        <h3>المجال الموصى به: ${domainNames[topDomain]}</h3>
+        <p><strong>${domainDescriptions[topDomain]}</strong></p>
+        <p><em>الأدوار المحتملة:</em> ${domainRoles[topDomain]}</p>
+      `;
+    }
+  </script>
+  <script>document.documentElement.requestFullscreen();</script> 
+</body>
+</html>
+
